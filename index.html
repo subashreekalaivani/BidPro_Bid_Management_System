@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f97316" />
+  <title>DeliveryPro — Food Delivery Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <div class="login-art">
+      <div class="login-brand"><span class="brand-mark">D</span> DeliveryPro</div>
+      <div class="login-copy"><span class="eyebrow light">FOOD, RIGHT ON TIME</span><h1>Good food.<br><em>Great journeys.</em></h1><p>One smart workspace to keep every order, restaurant and delivery moving.</p></div>
+      <div class="login-bottom">DELIVERING HAPPINESS, ONE ORDER AT A TIME.</div>
+    </div>
+    <form class="login-card" id="loginForm">
+      <span class="eyebrow">WELCOME BACK</span><h2>Sign in to your workspace</h2><p class="muted">Manage your food delivery operations with ease.</p>
+      <label>Email address<input type="email" id="loginEmail" value="admin@deliverypro.com" required></label>
+      <label>Password<input type="password" id="loginPassword" value="delivery123" required></label>
+      <button class="btn btn-primary full" type="submit">Sign in <span>→</span></button>
+      <button class="demo-login" type="button" id="demoLogin">Continue with demo account</button>
+      <small>Demo access · No backend or real payments are connected.</small>
+    </form>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">D</span><span>Delivery<span class="brand-light">Pro</span></span></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <div class="nav-caption">OPERATIONS</div>
+        <button class="nav-link" data-page="orders"><span class="nav-icon">▤</span> Orders <b class="nav-count" id="orderNavCount">8</b></button>
+        <button class="nav-link" data-page="restaurants"><span class="nav-icon">⌂</span> Restaurants</button>
+        <button class="nav-link" data-page="partners"><span class="nav-icon">♧</span> Delivery partners</button>
+        <button class="nav-link" data-page="tracking"><span class="nav-icon">⌖</span> Live tracking</button>
+        <div class="nav-caption">RELATIONSHIPS</div>
+        <button class="nav-link" data-page="payments"><span class="nav-icon">▣</span> Payments</button>
+        <button class="nav-link" data-page="customers"><span class="nav-icon">♙</span> Customers</button>
+        <button class="nav-link" data-page="reviews"><span class="nav-icon">☆</span> Reviews</button>
+        <div class="nav-caption">INSIGHTS</div>
+        <button class="nav-link" data-page="reports"><span class="nav-icon">▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-help"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Our support team is here for you.</p><button id="supportBtn">Get support <span>↗</span></button></div>
+      <div class="profile-mini"><div class="avatar">AS</div><div><strong>Alex Smith</strong><small>Administrator</small></div><button id="logoutBtn" title="Sign out">↗</button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Overview</strong></div>
+        <div class="top-actions"><div class="search-global"><span>⌕</span><input id="globalSearch" placeholder="Search anything..." /></div><button class="icon-btn" id="themeToggle" title="Toggle dark mode">◐</button><button class="icon-btn notification-btn" id="notificationBtn" title="Notifications">♧<i></i></button><div class="top-avatar">AS</div></div>
+      </header>
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading"><div><span class="eyebrow">SATURDAY, DECEMBER 12, 2026</span><h1>Good afternoon, Alex <span class="wave">✦</span></h1><p>Here's what's happening with your delivery business today.</p></div><button class="btn btn-primary" data-action="new-order">＋ Create new order</button></div>
+          <div class="hero-strip"><div><span class="hero-pill">● LIVE OPERATIONS</span><h2>Your city is <em>on the move.</em></h2><p>Keep an eye on every meal making its way home.</p></div><div class="hero-stats"><div><strong id="heroActive">24</strong><span>Active deliveries</span></div><div><strong>18 min</strong><span>Avg. delivery time</span></div><div><strong>96.8%</strong><span>On-time rate</span></div></div><div class="hero-orbit">✦</div></div>
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="content-grid">
+            <div class="panel chart-panel"><div class="panel-head"><div><h3>Delivery performance</h3><p>Orders completed over the last 7 days</p></div><select id="chartRange"><option>This week</option><option>Last week</option></select></div><div class="chart-legend"><span><i class="legend-dot orange"></i> Orders delivered</span><span><i class="legend-dot pale"></i> Target</span></div><div class="bar-chart" id="barChart"></div></div>
+            <div class="panel"><div class="panel-head"><div><h3>Order breakdown</h3><p>Current order status</p></div><button class="text-btn" data-go="orders">View all →</button></div><div class="donut-wrap"><div class="donut" id="donutChart"><div><strong id="donutTotal">128</strong><small>Total orders</small></div></div><div class="donut-legend" id="donutLegend"></div></div></div>
+          </div>
+          <div class="panel table-panel"><div class="panel-head"><div><h3>Recent orders</h3><p>Latest activity from your customers</p></div><button class="text-btn" data-go="orders">See all orders →</button></div><div class="table-scroll"><table><thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>RESTAURANT</th><th>AMOUNT</th><th>STATUS</th><th>TIME</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div>
+        </section>
+
+        <section class="page" id="page-orders"><div class="page-heading"><div><span class="eyebrow">ORDER CONTROL</span><h1>Orders</h1><p>Track, manage and update every customer order.</p></div><button class="btn btn-primary" data-action="new-order">＋ Create new order</button></div><div class="stats-grid compact" id="orderStats"></div><div class="panel table-panel"><div class="toolbar"><div class="filter-tabs" id="orderFilters"><button class="selected" data-filter="All">All orders</button><button data-filter="Pending">Pending</button><button data-filter="Preparing">Preparing</button><button data-filter="Out for Delivery">On the way</button><button data-filter="Delivered">Delivered</button></div><input class="table-search" id="orderSearch" placeholder="⌕ Search orders..." /></div><div class="table-scroll"><table><thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>RESTAURANT</th><th>ITEMS</th><th>AMOUNT</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div></section>
+
+        <section class="page" id="page-restaurants"><div class="page-heading"><div><span class="eyebrow">PARTNER NETWORK</span><h1>Restaurants</h1><p>Manage your restaurant partners and their availability.</p></div><button class="btn btn-primary" data-action="add-restaurant">＋ Add restaurant</button></div><div class="card-grid" id="restaurantGrid"></div></section>
+        <section class="page" id="page-partners"><div class="page-heading"><div><span class="eyebrow">DELIVERY FLEET</span><h1>Delivery partners</h1><p>Your people on the move. Manage availability and assignments.</p></div><button class="btn btn-primary" data-action="add-partner">＋ Add partner</button></div><div class="stats-grid compact" id="partnerStats"></div><div class="panel table-panel"><div class="panel-head"><div><h3>Partner directory</h3><p>Availability and delivery performance</p></div></div><div class="table-scroll"><table><thead><tr><th>PARTNER</th><th>CONTACT</th><th>VEHICLE</th><th>RATING</th><th>DELIVERIES</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="partnersTable"></tbody></table></div></div></section>
+        <section class="page" id="page-tracking"><div class="page-heading"><div><span class="eyebrow">LIVE FLEET VIEW</span><h1>Live tracking</h1><p>Follow active orders from restaurant to doorstep.</p></div><span class="live-label"><i></i> DEMO LIVE VIEW</span></div><div class="tracking-layout"><div class="map-panel"><div class="map-top"><span>CHENNAI DELIVERY ZONE</span><span>⌖ &nbsp;Map preview</span></div><div class="map-art"><div class="road road-a"></div><div class="road road-b"></div><div class="road road-c"></div><div class="map-label label-one">T. NAGAR</div><div class="map-label label-two">NUNGAMBAKKAM</div><div class="map-label label-three">MYLAPORE</div><div class="map-pin pin-one">🍔</div><div class="map-pin pin-two">🛵</div><div class="map-pin pin-three">🏠</div><div class="route-line"></div><div class="map-note">Route preview · Not GPS navigation</div></div></div><div class="panel tracking-list"><div class="panel-head"><div><h3>Active deliveries</h3><p>Orders currently on the way</p></div><span class="live-count" id="activeCount">4 ACTIVE</span></div><div id="trackingOrders"></div></div></div></section>
+        <section class="page" id="page-payments"><div class="page-heading"><div><span class="eyebrow">MONEY MOVEMENT</span><h1>Payments</h1><p>Review transactions and payment methods.</p></div><button class="btn btn-outline" id="exportPayments">↓ Export transactions</button></div><div class="stats-grid compact" id="paymentStats"></div><div class="panel table-panel"><div class="panel-head"><div><h3>Transaction history</h3><p>Payment records for your orders</p></div><select id="paymentFilter"><option value="All">All methods</option><option>UPI</option><option>Credit Card</option><option>Cash on Delivery</option><option>Net Banking</option></select></div><div class="table-scroll"><table><thead><tr><th>TRANSACTION</th><th>ORDER</th><th>CUSTOMER</th><th>METHOD</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="paymentsTable"></tbody></table></div></div></section>
+        <section class="page" id="page-customers"><div class="page-heading"><div><span class="eyebrow">YOUR COMMUNITY</span><h1>Customers</h1><p>Get to know the people who make your business grow.</p></div><button class="btn btn-outline" id="exportCustomers">↓ Export customers</button></div><div class="panel table-panel"><div class="panel-head"><div><h3>Customer directory</h3><p>Profiles and order activity</p></div><input class="table-search" id="customerSearch" placeholder="⌕ Search customers..." /></div><div class="table-scroll"><table><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>PHONE</th><th>ORDERS</th><th>TOTAL SPENT</th><th>LAST ORDER</th></tr></thead><tbody id="customersTable"></tbody></table></div></div></section>
+        <section class="page" id="page-reviews"><div class="page-heading"><div><span class="eyebrow">CUSTOMER VOICE</span><h1>Reviews & ratings</h1><p>See what customers are saying about their experience.</p></div><div class="rating-summary"><strong>4.8 <span>★</span></strong><small>Average rating</small></div></div><div class="review-grid" id="reviewsGrid"></div></section>
+        <section class="page" id="page-reports"><div class="page-heading"><div><span class="eyebrow">BUSINESS INTELLIGENCE</span><h1>Reports</h1><p>Understand your performance and make smarter decisions.</p></div><button class="btn btn-primary" id="exportReport">↓ Download CSV report</button></div><div class="stats-grid compact" id="reportStats"></div><div class="content-grid"><div class="panel"><div class="panel-head"><div><h3>Top restaurants</h3><p>By order volume</p></div></div><div id="topRestaurants" class="ranking-list"></div></div><div class="panel"><div class="panel-head"><div><h3>Popular payment methods</h3><p>Share of transactions</p></div></div><div id="paymentMethods" class="method-bars"></div></div></div><div class="panel insight-panel"><span class="insight-icon">✦</span><div><h3>Your weekly insight</h3><p>Lunch hours continue to be your busiest period. Consider adding more delivery partners between 12 PM and 2 PM to maintain your on-time delivery rate.</p></div></div></section>
+      </div>
+      <footer class="footer"><span>© 2026 DeliveryPro. Made for smoother deliveries.</span><span>All systems operational <i></i></span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="app.js"></script>
+</body>
+</html>
