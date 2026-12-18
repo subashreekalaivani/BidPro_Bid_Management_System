@@ -1,116 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#059669">
-  <title>BidPro — Bid Management System</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#059669"><title>BidPro — Bid Management System</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#dashboard"><span class="brand-mark">B</span><span>bid<span class="brand-light">pro</span><small>AUCTION WORKSPACE</small></span></a>
-      <div class="workspace-label">WORKSPACE</div>
-      <nav class="nav-links">
-        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
-        <a class="nav-link" href="#auctions" data-page="auctions"><span>◇</span> Live auctions <b class="nav-count">6</b></a>
-        <a class="nav-link" href="#place-bid" data-page="place-bid"><span>＋</span> Place a bid</a>
-        <a class="nav-link" href="#bids" data-page="bids"><span>☷</span> My bids</a>
-        <a class="nav-link" href="#history" data-page="history"><span>◷</span> Bid history</a>
-        <div class="nav-divider"></div>
-        <div class="workspace-label">MANAGE</div>
-        <a class="nav-link" href="#auto-bid" data-page="auto-bid"><span>↗</span> Auto-bid rules</a>
-        <a class="nav-link" href="#analytics" data-page="analytics"><span>▥</span> Analytics</a>
-        <a class="nav-link" href="#reports" data-page="reports"><span>▤</span> Reports</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Explore the quick guide to get the most out of BidPro.</p><button class="text-button" id="helpBtn">Open quick guide →</button></div>
-        <div class="profile-mini"><div class="avatar">SS</div><div><strong>Suba Shree</strong><small>Bidder account</small></div><button class="more-btn" id="profileBtn">•••</button></div>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
-        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Dashboard</strong></div>
-        <div class="top-actions">
-          <span class="live-indicator"><i></i> Live market</span>
-          <button class="icon-btn" id="themeBtn" title="Toggle dark mode">☾</button>
-          <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications">♧<em></em></button>
-          <div class="top-avatar">SS</div>
-        </div>
-      </header>
-
-      <div class="content">
-        <section class="page active" id="page-dashboard">
-          <div class="welcome-row"><div><div class="eyebrow">THURSDAY, DECEMBER 18, 2026</div><h1>Good morning, Suba <span>✦</span></h1><p class="subheading">Here’s what’s happening with your bids today.</p></div><button class="btn btn-primary" data-go="place-bid">＋ Place a bid</button></div>
-          <div class="stats-grid">
-            <article class="stat-card"><div class="stat-top"><span>Total active bids</span><span class="stat-icon green">↗</span></div><div class="stat-value" id="statActive">08</div><div class="stat-foot"><span class="positive">↑ 12.5%</span> <span>vs. last month</span></div></article>
-            <article class="stat-card"><div class="stat-top"><span>Winning bids</span><span class="stat-icon mint">♛</span></div><div class="stat-value" id="statWinning">05</div><div class="stat-foot"><span class="positive">↑ 8.2%</span> <span>win rate improving</span></div></article>
-            <article class="stat-card"><div class="stat-top"><span>Total bid value</span><span class="stat-icon pale">₹</span></div><div class="stat-value" id="statValue">₹1.84L</div><div class="stat-foot"><span class="positive">↑ 4.6%</span> <span>across all auctions</span></div></article>
-            <article class="stat-card"><div class="stat-top"><span>Auctions watched</span><span class="stat-icon lavender">◉</span></div><div class="stat-value">12</div><div class="stat-foot"><span class="neutral">3 ending soon</span></div></article>
-          </div>
-          <div class="dashboard-grid">
-            <article class="panel chart-panel"><div class="panel-heading"><div><h2>Bid activity</h2><p>Your bidding activity over the last 7 days</p></div><select id="chartRange"><option>Last 7 days</option><option>Last 30 days</option></select></div><div class="chart-legend"><span><i class="legend-dot"></i> Your bids</span><span><i class="legend-dot pale-dot"></i> Market average</span></div><div class="chart-wrap"><div class="y-labels"><span>₹20k</span><span>₹15k</span><span>₹10k</span><span>₹5k</span><span>₹0</span></div><div class="chart" id="activityChart"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 700 210" preserveAspectRatio="none" aria-label="Bid activity chart"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".22"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient></defs><path d="M0 160 C45 150 55 115 100 125 S160 155 200 105 S270 95 300 110 S360 55 400 75 S460 100 500 55 S570 70 600 35 S660 45 700 20 L700 210 L0 210Z" fill="url(#areaFill)"/><path d="M0 160 C45 150 55 115 100 125 S160 155 200 105 S270 95 300 110 S360 55 400 75 S460 100 500 55 S570 70 600 35 S660 45 700 20" fill="none" stroke="#059669" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="x-labels"><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></div></div></div></article>
-            <article class="panel performance-panel"><div class="panel-heading"><div><h2>Bid performance</h2><p>Overall success rate</p></div><button class="dots">•••</button></div><div class="donut-wrap"><div class="donut"><div><strong>68%</strong><small>Win rate</small></div></div></div><div class="performance-list"><div><span><i class="dot dot-green"></i> Won</span><strong>24</strong></div><div><span><i class="dot dot-yellow"></i> Outbid</span><strong>08</strong></div><div><span><i class="dot dot-gray"></i> Pending</span><strong>03</strong></div></div></article>
-          </div>
-          <article class="panel"><div class="panel-heading"><div><h2>Recent bids</h2><p>Keep track of your latest activity</p></div><button class="text-button" data-go="bids">View all bids →</button></div><div class="table-wrap"><table><thead><tr><th>AUCTION ITEM</th><th>YOUR BID</th><th>CURRENT BID</th><th>STATUS</th><th>TIME</th><th></th></tr></thead><tbody id="recentBids"></tbody></table></div></article>
-          <div class="section-heading"><div><h2>Auctions ending soon</h2><p>Don’t miss your chance to make a winning bid.</p></div><button class="text-button" data-go="auctions">Explore auctions →</button></div>
-          <div class="auction-cards" id="endingAuctions"></div>
-        </section>
-
-        <section class="page" id="page-auctions">
-          <div class="page-title-row"><div><div class="eyebrow">DISCOVER OPPORTUNITIES</div><h1>Live auctions</h1><p class="subheading">Browse active listings and find your next winning bid.</p></div><span class="pill pill-live">● 6 LIVE NOW</span></div>
-          <div class="filter-bar"><div class="search-box">⌕ <input id="auctionSearch" placeholder="Search auctions, items..."></div><select id="auctionCategory"><option value="all">All categories</option><option>Electronics</option><option>Collectibles</option><option>Watches</option><option>Vehicles</option><option>Art</option></select><select id="auctionSort"><option value="ending">Ending soon</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></div>
-          <div class="auction-cards auction-grid" id="allAuctions"></div>
-        </section>
-
-        <section class="page" id="page-place-bid">
-          <div class="page-title-row"><div><div class="eyebrow">MAKE YOUR MOVE</div><h1>Place a bid</h1><p class="subheading">Enter your offer and take your shot at winning.</p></div></div>
-          <div class="form-layout"><article class="panel form-panel"><form id="bidForm"><label for="bidAuction">Select auction</label><select id="bidAuction" required></select><div class="selected-auction" id="selectedAuctionInfo"></div><div class="form-row"><div><label for="bidAmount">Your bid amount (₹)</label><div class="input-prefix"><span>₹</span><input id="bidAmount" type="number" min="1" placeholder="Enter your bid" required></div><small id="minimumHint">Enter an amount above the current bid.</small></div><div><label for="bidType">Bid type</label><select id="bidType"><option>Manual Bid</option><option>Incremental Bid</option><option>Max Bid</option><option>Proxy Bid</option></select></div></div><label for="bidNote">Note <span class="optional">(optional)</span></label><textarea id="bidNote" rows="3" placeholder="Add a note about this bid..."></textarea><div class="notice"><span>ⓘ</span><p>By placing a bid, you agree to the auction terms. Bids cannot be withdrawn once submitted.</p></div><button class="btn btn-primary btn-wide" type="submit">Confirm and place bid →</button></form></article><aside class="panel tips-panel"><div class="tips-icon">✦</div><h3>Bid with confidence</h3><p>A few things to remember before placing your bid.</p><ul><li>Check the current highest bid.</li><li>Make sure your offer meets the minimum increment.</li><li>Watch the auction closing time.</li><li>Turn on notifications to stay updated.</li></ul><div class="tip-bottom">Good luck with your next winning bid! <span>✧</span></div></aside></div>
-        </section>
-
-        <section class="page" id="page-bids">
-          <div class="page-title-row"><div><div class="eyebrow">YOUR ACTIVITY</div><h1>My bids</h1><p class="subheading">All your bids in one place. Track every move.</p></div><button class="btn btn-primary" data-go="place-bid">＋ Place a bid</button></div>
-          <div class="mini-stats"><div><small>Total bids</small><strong id="totalBids">08</strong></div><div><small>Winning</small><strong class="text-green" id="winningBids">05</strong></div><div><small>Outbid</small><strong class="text-orange" id="outbidBids">02</strong></div><div><small>Pending</small><strong id="pendingBids">01</strong></div></div>
-          <div class="filter-bar"><div class="search-box">⌕ <input id="bidSearch" placeholder="Search by item or bid ID..."></div><select id="bidStatus"><option value="all">All statuses</option><option>Winning</option><option>Outbid</option><option>Won</option><option>Lost</option><option>Pending</option></select></div>
-          <article class="panel"><div class="table-wrap"><table><thead><tr><th>BID ID</th><th>AUCTION ITEM</th><th>YOUR BID</th><th>TOP BID</th><th>STATUS</th><th>PLACED ON</th><th></th></tr></thead><tbody id="allBids"></tbody></table></div></article>
-        </section>
-
-        <section class="page" id="page-history">
-          <div class="page-title-row"><div><div class="eyebrow">EVERY MOVE MATTERS</div><h1>Bid history</h1><p class="subheading">A complete timeline of your bidding activity.</p></div><button class="btn btn-outline" id="exportHistory">↓ Export history</button></div>
-          <article class="panel"><div class="panel-heading"><div><h2>Activity timeline</h2><p>Your recent bid events, newest first</p></div><span class="pill">All activity</span></div><div class="timeline" id="historyTimeline"></div></article>
-        </section>
-
-        <section class="page" id="page-auto-bid">
-          <div class="page-title-row"><div><div class="eyebrow">BID SMARTER</div><h1>Auto-bid rules</h1><p class="subheading">Let BidPro place incremental bids on your behalf.</p></div><button class="btn btn-primary" id="addRuleBtn">＋ Create rule</button></div>
-          <div class="notice notice-wide"><span>✦</span><p>Auto-bid is simulated locally for this demo. Set a maximum amount and BidPro will show how the rule would respond to a competing bid.</p></div>
-          <div class="rules-grid" id="rulesList"></div>
-          <article class="panel rule-builder" id="ruleBuilder" hidden><div class="panel-heading"><div><h2>Create an auto-bid rule</h2><p>Choose an auction and set your bidding limit.</p></div><button class="icon-btn" id="closeRule">×</button></div><form id="ruleForm" class="form-row"><div><label for="ruleAuction">Auction</label><select id="ruleAuction"></select></div><div><label for="ruleMax">Maximum bid (₹)</label><input id="ruleMax" type="number" min="1" placeholder="e.g. 15000" required></div><div><label for="ruleIncrement">Increment (₹)</label><input id="ruleIncrement" type="number" min="1" value="500" required></div><button class="btn btn-primary" type="submit">Save rule</button></form></article>
-        </section>
-
-        <section class="page" id="page-analytics">
-          <div class="page-title-row"><div><div class="eyebrow">INSIGHTS THAT ADD UP</div><h1>Bid analytics</h1><p class="subheading">Understand your bidding patterns and performance.</p></div><select id="analyticsRange"><option>This month</option><option>Last 3 months</option><option>This year</option></select></div>
-          <div class="stats-grid analytics-stats"><article class="stat-card"><div class="stat-top"><span>Average bid</span><span class="stat-icon green">₹</span></div><div class="stat-value">₹7,650</div><div class="stat-foot">Across all categories</div></article><article class="stat-card"><div class="stat-top"><span>Highest bid</span><span class="stat-icon mint">↗</span></div><div class="stat-value">₹24,500</div><div class="stat-foot">Vintage Rolex Watch</div></article><article class="stat-card"><div class="stat-top"><span>Win rate</span><span class="stat-icon pale">♛</span></div><div class="stat-value">68.4%</div><div class="stat-foot"><span class="positive">↑ 6.4%</span> from previous period</div></article><article class="stat-card"><div class="stat-top"><span>Total spent</span><span class="stat-icon lavender">₹</span></div><div class="stat-value">₹84,250</div><div class="stat-foot">Successful bids only</div></article></div>
-          <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><h2>Spending by category</h2><p>Where your bids are going</p></div></div><div class="category-bars"><div><span>Electronics</span><b>₹32,500</b><i><em style="width:82%"></em></i></div><div><span>Watches</span><b>₹24,000</b><i><em style="width:61%"></em></i></div><div><span>Collectibles</span><b>₹16,750</b><i><em style="width:43%"></em></i></div><div><span>Art</span><b>₹11,000</b><i><em style="width:28%"></em></i></div></div></article><article class="panel"><div class="panel-heading"><div><h2>Bid outcomes</h2><p>How your bids performed</p></div></div><div class="outcome-summary"><div class="outcome-big">68<span>%</span><small>Successful bids</small></div><div class="outcome-lines"><div><span>Won</span><b>24</b></div><div><span>Outbid</span><b>08</b></div><div><span>Pending</span><b>03</b></div></div></div></article></div>
-        </section>
-
-        <section class="page" id="page-reports">
-          <div class="page-title-row"><div><div class="eyebrow">YOUR DATA, YOUR WAY</div><h1>Reports</h1><p class="subheading">Generate and export reports for your bidding activity.</p></div></div>
-          <div class="report-grid"><article class="panel report-card"><div class="report-icon">▤</div><h3>Bid activity report</h3><p>Complete list of bids placed, including status, amount and timestamps.</p><button class="btn btn-outline" id="reportBids">↓ Download CSV</button></article><article class="panel report-card"><div class="report-icon">₹</div><h3>Spending report</h3><p>Review your bid amounts and spending totals across all auctions.</p><button class="btn btn-outline" id="reportSpend">↓ Download CSV</button></article><article class="panel report-card"><div class="report-icon">♛</div><h3>Winning report</h3><p>A focused report of successful and currently winning bids.</p><button class="btn btn-outline" id="reportWins">↓ Download CSV</button></article></div>
-          <article class="panel report-note"><span>✦</span><div><strong>Reports are ready when you are.</strong><p>Exports are generated from the demo data stored in this browser. No external database is connected.</p></div></article>
-        </section>
-      </div>
-      <footer class="footer"><span>© 2026 BidPro. Built for smarter bidding.</span><span>Secure workspace <i>●</i></span></footer>
-    </main>
-  </div>
-  <div class="toast-container" id="toastContainer"></div>
-  <div class="modal-backdrop" id="detailModal"><div class="modal"><button class="modal-close" data-close>×</button><div id="detailContent"></div></div></div>
-  <div class="modal-backdrop" id="guideModal"><div class="modal"><button class="modal-close" data-close>×</button><div class="eyebrow">BIDPRO QUICK GUIDE</div><h2>Make every bid count.</h2><p class="subheading">A quick tour of your auction workspace.</p><div class="guide-steps"><div><b>01</b><span><strong>Explore auctions</strong><small>Browse active listings and compare current prices.</small></span></div><div><b>02</b><span><strong>Place your bid</strong><small>Choose an auction, enter an amount and confirm.</small></span></div><div><b>03</b><span><strong>Track your progress</strong><small>Check your status, history and notifications.</small></span></div></div><button class="btn btn-primary btn-wide" data-close>Got it</button></div></div>
-  <script src="script.js"></script>
-</body>
-</html>
+<div class="layout">
+<aside class="sidebar"><div class="brand">◆ Bid<span>Pro</span></div><p class="small">BID MANAGEMENT</p>
+<nav><a class="active" href="#dashboard">▦ Dashboard</a><a href="#auctions">◈ Live Auctions</a><a href="#mybids">▤ My Bids</a><a href="#autobid">↻ Auto-Bid</a><a href="#analytics">▥ Analytics</a></nav>
+<div class="side-note">Smart bidding.<br><b>Better decisions.</b></div></aside>
+<main>
+<header><div><span class="small">WORKSPACE / OVERVIEW</span><h1>Bid Management Dashboard</h1></div><button id="theme">◐ Theme</button></header>
+<section class="stats">
+<article><small>ACTIVE BIDS</small><strong id="activeCount">08</strong><em>Across live auctions</em></article>
+<article><small>TOTAL BID VALUE</small><strong>₹2,48,500</strong><em>Your current exposure</em></article>
+<article><small>AUCTIONS WON</small><strong>12</strong><em class="good">+2 this month</em></article>
+<article><small>WIN RATE</small><strong>68%</strong><em>Above your target</em></article>
+</section>
+<section id="auctions" class="panel"><div class="section-head"><div><h2>Live Auctions</h2><p>Explore opportunities and place your bid.</p></div><input id="search" placeholder="Search auctions..."></div>
+<div class="table-wrap"><table><thead><tr><th>AUCTION</th><th>CATEGORY</th><th>CURRENT BID</th><th>TIME LEFT</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="auctionRows"></tbody></table></div></section>
+<section id="mybids" class="panel"><div class="section-head"><div><h2>My Bid History</h2><p>Your recent bidding activity.</p></div><button id="export">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>AUCTION</th><th>YOUR BID</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="bidRows"><tr><td colspan="4">No bids placed yet.</td></tr></tbody></table></div></section>
+<section id="autobid" class="panel"><h2>Auto-Bid Settings</h2><p>Set a maximum amount and let BidPro simulate automatic bidding.</p><div class="inline"><input id="autoMax" type="number" placeholder="Maximum amount (₹)"><button id="saveAuto">Save auto-bid rule</button></div><p id="autoMessage" class="message"></p></section>
+<section id="analytics" class="panel"><h2>Bid Performance</h2><div class="bars"><div><span style="height:55%"></span><small>Mon</small></div><div><span style="height:78%"></span><small>Tue</small></div><div><span style="height:45%"></span><small>Wed</small></div><div><span style="height:90%"></span><small>Thu</small></div><div><span style="height:68%"></span><small>Fri</small></div><div><span style="height:82%"></span><small>Sat</small></div><div><span style="height:60%"></span><small>Sun</small></div></div></section>
+<footer>© 2026 BidPro · Bid Management System · Demo data</footer>
+</main></div><script src="script.js"></script></body></html>
